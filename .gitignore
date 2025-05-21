@@ -1,0 +1,23 @@
+# Ignore compiled executable files
+program
+main
+a.out
+p1
+p2
+
+# Ignore object files
+*.o
+
+# Ignore temporary/backup files created by editors
+*~
+*.swp
+*.bak
+
+# Ignore macOS system files
+.DS_Store
+
+# Ignore VSCode editor configuration
+.vscode/
+
+# Ignore output logs (e.g. from test runs)
+*.log
