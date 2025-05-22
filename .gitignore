@@ -4,6 +4,9 @@ main
 a.out
 p1
 p2
+client
+server
+
 
 # Ignore object files
 *.o
