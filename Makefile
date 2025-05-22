@@ -1,13 +1,14 @@
-# TODO: make sure the rules for server client and markdown filled!
+# 编译器和编译参数
 CC := gcc
-CFLAGS := -Wall -Wextra
+CFLAGS := -Wall -Wextra -pthread
 
-all: server client
+# 默认目标
+all: server
 
-server: 
+# 生成 server 可执行文件
+server: source/server.c
+	$(CC) $(CFLAGS) -o server source/server.c
 
-client:
-
-markdown.o:
-
+# 清理目标
 clean:
+	rm -f server
