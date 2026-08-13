@@ -1,14 +1,15 @@
-# 编译器和编译参数
-CC := gcc
-CFLAGS := -Wall -Wextra -pthread
+CC ?= gcc
+CFLAGS ?= -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -pthread -Ilibs
 
-# 默认目标
-all: server
+.PHONY: all clean
 
-# 生成 server 可执行文件
-server: source/server.c
-	$(CC) $(CFLAGS) -o server source/server.c
+all: server client
 
-# 清理目标
+server: source/server.c source/markdown.c libs/markdown.h libs/document.h
+	$(CC) $(CFLAGS) source/server.c source/markdown.c -o $@
+
+client: source/client.c source/markdown.c libs/markdown.h libs/document.h
+	$(CC) $(CFLAGS) source/client.c source/markdown.c -o $@
+
 clean:
-	rm -f server
+	rm -f server client *.o doc.md FIFO_C2S_* FIFO_S2C_*
